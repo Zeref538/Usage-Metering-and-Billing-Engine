@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Count Once: usage metering and billing</title>
+<title>TALLY: usage metering and billing</title>
 <meta name="description" content="Case study: a backend that counts API usage exactly once under retries, answers over-quota requests with 402 or 429, and syncs plans from Stripe webhooks.">
 <meta property="og:image" content="https://johnandrei.vercel.app/projects/metering-1.jpg">
 <meta property="og:image:width" content="1708">
 <meta property="og:image:height" content="960">
 <meta property="og:image:alt" content="Usage metering project screen">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Count Once: usage metering and billing","description":"Case study: a backend that counts API usage exactly once under retries, answers over-quota requests with 402 or 429, and syncs plans from Stripe webhooks.","url":"https://zeref538.github.io/Usage-Metering-and-Billing-Engine/","image":"https://johnandrei.vercel.app/projects/metering-1.jpg","inLanguage":"en","author":{"@type":"Person","name":"John Andrei Martinez","url":"https://johnandrei.vercel.app/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TALLY: usage metering and billing","description":"Case study: a backend that counts API usage exactly once under retries, answers over-quota requests with 402 or 429, and syncs plans from Stripe webhooks.","url":"https://zeref538.github.io/Usage-Metering-and-Billing-Engine/","image":"https://johnandrei.vercel.app/projects/metering-1.jpg","inLanguage":"en","author":{"@type":"Person","name":"John Andrei Martinez","url":"https://johnandrei.vercel.app/"}}</script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Count Once: usage metering and billing">
+<meta property="og:title" content="TALLY: usage metering and billing">
 <meta property="og:description" content="Case study: a backend that meters API usage exactly once under retries, answers over-quota requests with honest 402 or 429, prices AI tokens in integer money and syncs plans from verified Stripe webhooks. 30 tests, 5 of 5 acceptance probes.">
 <link rel="canonical" href="https://zeref538.github.io/Usage-Metering-and-Billing-Engine/">
 <meta property="og:url" content="https://zeref538.github.io/Usage-Metering-and-Billing-Engine/">
@@ -31,7 +31,7 @@
     src: url("fonts/sora-latin-700-normal.woff2") format("woff2"); } /* logo only, SIL OFL */
   @font-face { font-family: "Schibsted Grotesk"; font-weight: 700; font-display: swap;
     src: url("fonts/schibsted-grotesk-latin-700-normal.woff2") format("woff2"); }
-  /* Fix First: the shared case-study design (Portfolio/BRAND.md), ported
+  /* TRIAGE: the shared case-study design (Portfolio/BRAND.md), ported
      from LiitLLM's template.html. One project colour, --proj (blue), marks
      the model, the data and anything the reader can touch; --tide (grey)
      marks the rule and the control. Nothing else gets a colour. */
@@ -560,7 +560,7 @@
     text-decoration: underline; text-decoration-color: var(--proj); text-underline-offset: 4px; }
   .site-foot a.author-link:hover { text-decoration-thickness: 2px; }
 
-  /* ---------------- Fix First: the leak-sweep widget ---------------- */
+  /* ---------------- TRIAGE: the leak-sweep widget ---------------- */
   .big.proj { color: var(--proj); }
   .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .sweep-say { padding: 17px 16px; min-height: 92px; }
@@ -604,7 +604,7 @@
 <div class="bar">
   <div class="wrap">
     <a class="mark" href="https://johnandrei.vercel.app" aria-label="zeref. portfolio home">zeref<span>.</span></a>
-    <div class="brand"><span class="sep">/</span> Count Once</div>
+    <div class="brand"><span class="sep">/</span> TALLY</div>
     <div class="seg" role="group" aria-label="Reading level">
       <button type="button" id="m-plain" aria-pressed="true">Simple</button>
       <button type="button" id="m-expert" aria-pressed="false">Technical</button>
@@ -618,7 +618,7 @@
   <div class="console-body">
     <div class="console-side">
       <div class="hero-kick"><p class="caps lined">FlyRank backend capstone</p></div>
-      <h1>Count Once</h1>
+      <h1>TALLY</h1>
       <p class="spec it">Usage Metering &amp; Billing Engine</p>
       <p class="lede side-lede" data-mode="plain">Every paid API has to answer three questions on every request: how much has this customer used, what does it cost, and have they hit their limit. Get any of them wrong and you either lose money or bill someone twice. This backend answers all three, and keeps plans in sync with Stripe.</p>
       <p class="lede side-lede" data-mode="expert">FastAPI and PostgreSQL. Idempotency keys checked under a per-tenant row lock with a UNIQUE backstop, quotas that answer 402 or 429 honestly, token pricing in integer micro-dollars with the cached-input and reasoning rules, and Stripe test-mode webhooks verified on the raw body and deduplicated by event id, applied by a worker with backoff retries.</p>
@@ -953,12 +953,12 @@ docker compose exec api python -m pytest -q</code></pre>
     </nav>
     <nav aria-label="Elsewhere">
       <p class="foot-h">More work</p>
-      <a href="https://zeref538.github.io/Flyrank-Machine-Learning-Engineer-Internship/">Fix First, the ML capstone</a>
+      <a href="https://zeref538.github.io/Flyrank-Machine-Learning-Engineer-Internship/">TRIAGE, the ML capstone</a>
       <a href="https://github.com/Zeref538/Flyrank-Backend-AI-Engineer-Internship-Capstones">Both backend capstones</a>
       <a href="https://github.com/Zeref538">GitHub</a>
     </nav>
   </div>
-  <div class="foot-strip caps"><span>Count Once case study</span><span>FastAPI &middot; PostgreSQL &middot; Stripe</span><span>FlyRank backend AI internship</span></div>
+  <div class="foot-strip caps"><span>TALLY case study</span><span>FastAPI &middot; PostgreSQL &middot; Stripe</span><span>FlyRank backend AI internship</span></div>
   <div class="wrap foot-base small">Stripe in test mode only; no real money moved. Fonts: Schibsted Grotesk, Newsreader and Sora, SIL OFL.</div>
 </footer>
 
